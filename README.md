@@ -6,11 +6,12 @@ A Java 8 console application, built in NetBeans, for exploring Nobel Prize in Li
 
 - Loads and parses `literature-prizes.txt` once at startup and keeps the data in memory
 - Models the data with `LiteraturePrize` and `Laureate` classes
+- Name search ignores case and accents, so `gluck` finds Louise Glück
 - Interactive console menu:
 
 | Option | Action |
 |--------|--------|
-| `List` | Show every year a prize was awarded |
+| `List` | Show every year with its winners |
 | `Select` | Show prize details for a chosen year |
 | `Search` | Find laureates by name (partial match) |
 | `Exit` | Close the program |
@@ -20,7 +21,8 @@ A Java 8 console application, built in NetBeans, for exploring Nobel Prize in Li
 ```
 literature-awards-viewer/
 ├── src/                    # Java source code
-├── test/                   # Tests
+├── test/                   # JUnit tests
+├── lib/                    # JUnit JARs go here (not included)
 ├── nbproject/              # NetBeans project settings
 ├── build.xml               # Ant build script
 ├── manifest.mf             # JAR manifest
@@ -48,6 +50,7 @@ drama
   - `Name (birth-death)|Country|Language`
   - the prize citation in quotes
   - their genres, separated by commas
+- Years without a prize have the single line `Not awarded`
 
 ## Getting Started
 
@@ -69,6 +72,14 @@ java -jar dist/Task1.jar
 ```
 
 Run it from the project root so the program can find `literature-prizes.txt`.
+
+### Run the tests
+
+Put `junit-4.13.2.jar` and `hamcrest-core-1.3.jar` in `lib/`, then:
+
+```bash
+ant test
+```
 
 ## License
 
